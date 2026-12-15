@@ -6,3 +6,4 @@ test
 data.json
 data.json.tmp
 sessions
+docker.env

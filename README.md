@@ -34,10 +34,13 @@ Telegram-бот для Тайного Санты без жеребьёвки. С
 ```sh
 docker build -t secret-santa-bot .
 docker run -d --name santa --restart unless-stopped \
-  -e BOT_TOKEN=123456:ABC... \
+  --env-file docker.env \
   -v santa-data:/data \
   secret-santa-bot
 ```
+- `docker.env` содержит одну строку `BOT_TOKEN=...` (файл в `.gitignore`).
+  Не передавай контейнеру обычный `.env`: его `DATA_FILE` и `SESSIONS_DIR`
+  уведут данные из volume, и бот не сможет их записать.
 - Все данные лежат в volume `santa-data` (`/data/data.json` и `/data/sessions`),
   поэтому пересоздание контейнера ничего не теряет. Резервная копия:
   `docker cp santa:/data ./backup`.
